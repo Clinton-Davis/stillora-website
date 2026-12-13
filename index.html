@@ -14,179 +14,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400;1,6..12,700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #1A1310;
-    --glow: #2B1D15;
-    --surface: #251A14;
-    --raised: #30221A;
-    --border: #3A2B22;
-    --text: #F2E6D8;
-    --muted: #A8937F;
-    --accent: #E3A857;
-    --on-accent: #2A1A0E;
-    --halo: 0 0 32px -4px rgba(227, 168, 87, 0.55);
-    --serif: 'Fraunces', Georgia, serif;
-    --sans: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg) radial-gradient(ellipse 90% 55% at 50% 0%, var(--glow), var(--bg) 70%) no-repeat;
-    color: var(--text);
-    font: 17px/1.6 var(--sans);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.15; }
-  .eyebrow {
-    font: 700 12px/1.3 var(--sans);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 10px;
-  }
-  .muted { color: var(--muted); }
-
-  /* Top bar */
-  .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font: 600 20px var(--serif); letter-spacing: 0.02em; }
-  .brand img { width: 40px; height: auto; }
-  .top nav a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 22px; }
-  .top nav a:hover { color: var(--text); }
-
-  /* Hero */
-  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
-  .hero h1 { font-size: clamp(44px, 7vw, 72px); letter-spacing: 0.01em; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .say { margin: -6px 0 0; font: italic 400 16px/1.4 var(--sans); color: var(--accent); letter-spacing: 0.04em; }
-  .say span { color: var(--muted); margin: 0 4px; }
-  .say b { font-weight: 700; }
-  .tagline { font: 400 clamp(20px, 2.6vw, 26px)/1.35 var(--serif); color: var(--text); margin: 14px 0 18px; }
-  .lead { color: var(--muted); max-width: 34em; margin: 0 0 28px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 28px; border-radius: 999px;
-    background: var(--accent); color: var(--on-accent);
-    font: 700 17px var(--sans); text-decoration: none;
-    box-shadow: var(--halo);
-    transition: transform .15s ease;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn svg { width: 20px; height: 20px; }
-  .btn.ghost { background: transparent; color: var(--text); box-shadow: none; border: 1px solid var(--border); }
-  .meta { font-size: 14px; color: var(--muted); margin-top: 14px; }
-  .hero-art { position: relative; display: flex; justify-content: center; }
-  .hero-art::before {
-    content: ''; position: absolute; inset: 8% 12%;
-    background: radial-gradient(circle, rgba(227,168,87,.22), transparent 65%);
-    filter: blur(20px);
-  }
-  .hero-art img { position: relative; width: 100%; max-width: 400px; display: block; }
-
-  /* Sections */
-  section { padding: 64px 0; }
-  .section-head { max-width: 640px; margin-bottom: 36px; }
-  .section-head h2 { font-size: clamp(30px, 4vw, 40px); }
-  .section-head p { color: var(--muted); margin: 12px 0 0; }
-
-  /* Why */
-  .why { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
-  .why h2 { font-size: clamp(30px, 4vw, 40px); }
-  .why p { color: var(--muted); margin: 0 0 14px; }
-  .why p strong { color: var(--text); }
-
-  /* Feature grid */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px; }
-  .card h3 { font-size: 22px; margin: 14px 0 10px; }
-  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; }
-  .card li { margin: 4px 0; }
-  .card li strong { color: var(--text); font-weight: 600; }
-  .icon {
-    width: 48px; height: 48px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--raised); color: var(--accent);
-    box-shadow: 0 0 18px -2px rgba(227, 168, 87, 0.35);
-  }
-  .icon svg { width: 24px; height: 24px; }
-
-  /* Alarm feature */
-  .alarm { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 40px; }
-  .alarm h2 { font-size: clamp(28px, 3.6vw, 38px); margin-bottom: 12px; }
-  .alarm p { color: var(--muted); margin: 0 0 12px; }
-  .ramp { list-style: none; margin: 0; padding: 0; }
-  .ramp li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
-  .ramp li:last-child { border-bottom: 0; }
-  .ramp .t { font: 600 20px var(--serif); color: var(--accent); }
-  .ramp .bells { display: flex; gap: 6px; margin-top: 6px; }
-  .ramp .bells i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .ramp span { font-size: 15.5px; }
-
-  /* Install */
-  .install { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: start; }
-  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-  .steps li { counter-increment: s; position: relative; padding: 0 0 26px 62px; }
-  .steps li::before {
-    content: counter(s); position: absolute; left: 0; top: -4px;
-    width: 42px; height: 42px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--raised); border: 1px solid var(--border);
-    font: 600 18px var(--serif); color: var(--accent);
-  }
-  .steps h3 { font: 700 17px var(--sans); margin: 0 0 4px; }
-  .steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
-  .qr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px; text-align: center; }
-  .qr-card h3 { font-size: 22px; margin-bottom: 6px; }
-  .qr-card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
-  .qr { background: #F2E6D8; border-radius: 16px; padding: 14px; display: inline-block; line-height: 0; }
-  .qr svg { width: 200px; height: 200px; display: block; }
-  .qr-card .btn { margin-top: 20px; }
-  .note { margin-top: 26px; padding: 18px 20px; border-radius: 18px; background: rgba(227,168,87,.08); border: 1px solid rgba(227,168,87,.25); font-size: 15px; color: var(--text); }
-  .note strong { color: var(--accent); }
-
-  /* FAQ */
-  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .faq .card h3 { font: 700 17px var(--sans); margin: 0 0 6px; }
-  .faq .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
-  footer { padding: 40px 0 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  footer a { color: var(--muted); }
-  footer .copyright { flex-basis: 100%; margin: 0; font-size: 13px; opacity: .8; }
-
-  @media (max-width: 860px) {
-    .hero, .alarm, .install, .why { grid-template-columns: 1fr; gap: 20px; }
-    .hero { padding-top: 16px; gap: 28px; }
-    .hero-art { order: -1; }
-    .hero-art img { max-width: 240px; }
-    .grid { grid-template-columns: 1fr 1fr; }
-    .faq { grid-template-columns: 1fr; }
-    .alarm { padding: 28px; }
-  }
-  @media (max-width: 560px) {
-    .wrap { padding: 0 16px; }
-    .grid { grid-template-columns: 1fr; }
-    .top nav { display: none; }
-    section { padding: 44px 0; }
-    .btn { width: 100%; justify-content: center; }
-  }
-  /* On a phone the QR code is pointless: you're already on the phone. */
-  @media (pointer: coarse) and (max-width: 860px) {
-    .qr-wrap { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .btn { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <!-- Icons from the app itself (src/components/Icons.tsx) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg class="sprites" aria-hidden="true">
   <defs>
     <symbol id="i-sessions" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 2.5h4"/></g></symbol>
@@ -356,13 +189,13 @@
           <p class="eyebrow">The signature feature</p>
           <h2>Wake to a bell that grows with you</h2>
           <p>No blaring tone. Stillora's alarm is the same singing-bowl bell you meditate with. It begins so softly you might sleep through it, then slowly gathers until you rise.</p>
-          <p>There's no snooze and no dismiss. The only way to stop it is the one thing you meant to do anyway: <strong style="color:var(--text)">Start session</strong>.</p>
+          <p>There's no snooze and no dismiss. The only way to stop it is the one thing you meant to do anyway: <strong>Start session</strong>.</p>
           <p>It works like a real alarm clock: on time, over the lock screen, even in silent mode.</p>
         </div>
         <ul class="ramp" aria-label="How the alarm grows">
-          <li><span class="t">0 s</span><div><span>One very quiet bell every 10 seconds</span><div class="bells" aria-hidden="true"><i style="opacity:.25"></i></div></div></li>
-          <li><span class="t">20 s</span><div><span>Each bell a little louder</span><div class="bells" aria-hidden="true"><i style="opacity:.35"></i><i style="opacity:.5"></i></div></div></li>
-          <li><span class="t">30 s</span><div><span>The bells come closer together</span><div class="bells" aria-hidden="true"><i style="opacity:.55"></i><i style="opacity:.7"></i><i style="opacity:.8"></i></div></div></li>
+          <li><span class="t">0 s</span><div><span>One very quiet bell every 10 seconds</span><div class="bells" aria-hidden="true"><i class="b1"></i></div></div></li>
+          <li><span class="t">20 s</span><div><span>Each bell a little louder</span><div class="bells" aria-hidden="true"><i class="b2"></i><i class="b3"></i></div></div></li>
+          <li><span class="t">30 s</span><div><span>The bells come closer together</span><div class="bells" aria-hidden="true"><i class="b4"></i><i class="b5"></i><i class="b6"></i></div></div></li>
           <li><span class="t">60 s</span><div><span>Bell after bell, until you begin</span><div class="bells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></li>
         </ul>
       </div>
@@ -392,7 +225,7 @@
             <div class="qr" id="qr" role="img" aria-label="QR code that opens this page on your phone"></div>
           </div>
           <a class="btn" href="https://github.com/Clinton-Davis/stillora-website/releases/latest/download/stillora.apk"><svg aria-hidden="true"><use href="#i-download"/></svg>Download for Android</a>
-          <p class="meta" style="margin:14px 0 0">Android only · iPhone not available yet</p>
+          <p class="meta">Android only · iPhone not available yet</p>
         </aside>
       </div>
     </section>
@@ -416,29 +249,12 @@
 
   <footer>
     <span>Stillora · Begin in stillness.</span>
-    <a href="https://neurocortex.net/projects">More projects at neurocortex.net</a>
-    <p class="copyright"><span id="year">2026</span> Neurocortex Ltd © | All Rights Reserved.</p>
+    <span class="links"><a href="privacy.html">Privacy</a> · <a href="https://neurocortex.net/projects">More projects at neurocortex.net</a></span>
+    <p class="copyright"><span class="year">2026</span> Neurocortex Ltd © | All Rights Reserved.</p>
   </footer>
 </div>
 
-<script>
-  // Keeps the copyright year current.
-  const currentYear = new Date().getFullYear();
-  document.getElementById('year').textContent = currentYear;
-</script>
 <script src="qr.js"></script>
-<script>
-  // QR code for this page's own address, so it's right wherever the page is hosted.
-  (function () {
-    var box = document.getElementById('qr');
-    if (!box || !window.toQR) return;
-    var url = location.href.split('#')[0];
-    var m = window.toQR(url);
-    var n = Math.round(Math.sqrt(m.length));
-    var d = '';
-    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (m[y * n + x]) d += 'M' + x + ' ' + y + 'h1v1h-1z';
-    box.innerHTML = '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#1A1310"/></svg>';
-  })();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
