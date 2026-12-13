@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillora · Begin in stillness</title>
+<meta name="description" content="Stillora is a calm, personal meditation app for Android. Build your own sessions, sit with gentle bells, record your own affirmations and wake to a bell that grows until you begin.">
+<meta name="theme-color" content="#1A1310">
+<meta property="og:title" content="Stillora · Begin in stillness">
+<meta property="og:description" content="A calm, personal meditation app for Android. Free to download.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400;1,6..12,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1A1310;
+    --glow: #2B1D15;
+    --surface: #251A14;
+    --raised: #30221A;
+    --border: #3A2B22;
+    --text: #F2E6D8;
+    --muted: #A8937F;
+    --accent: #E3A857;
+    --on-accent: #2A1A0E;
+    --halo: 0 0 32px -4px rgba(227, 168, 87, 0.55);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg) radial-gradient(ellipse 90% 55% at 50% 0%, var(--glow), var(--bg) 70%) no-repeat;
+    color: var(--text);
+    font: 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.15; }
+  .eyebrow {
+    font: 700 12px/1.3 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .muted { color: var(--muted); }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font: 600 20px var(--serif); letter-spacing: 0.02em; }
+  .brand img { width: 40px; height: auto; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 22px; }
+  .top nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 72px); letter-spacing: 0.01em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .say { margin: -6px 0 0; font: italic 400 16px/1.4 var(--sans); color: var(--accent); letter-spacing: 0.04em; }
+  .say span { color: var(--muted); margin: 0 4px; }
+  .say b { font-weight: 700; }
+  .tagline { font: 400 clamp(20px, 2.6vw, 26px)/1.35 var(--serif); color: var(--text); margin: 14px 0 18px; }
+  .lead { color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 28px; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent);
+    font: 700 17px var(--sans); text-decoration: none;
+    box-shadow: var(--halo);
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 20px; height: 20px; }
+  .btn.ghost { background: transparent; color: var(--text); box-shadow: none; border: 1px solid var(--border); }
+  .meta { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .hero-art { position: relative; display: flex; justify-content: center; }
+  .hero-art::before {
+    content: ''; position: absolute; inset: 8% 12%;
+    background: radial-gradient(circle, rgba(227,168,87,.22), transparent 65%);
+    filter: blur(20px);
+  }
+  .hero-art video, .hero-art img { position: relative; width: 100%; max-width: 420px; border-radius: 28px; display: block; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-head h2 { font-size: clamp(30px, 4vw, 40px); }
+  .section-head p { color: var(--muted); margin: 12px 0 0; }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+  .why h2 { font-size: clamp(30px, 4vw, 40px); }
+  .why p { color: var(--muted); margin: 0 0 14px; }
+  .why p strong { color: var(--text); }
+
+  /* Feature grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px; }
+  .card h3 { font-size: 22px; margin: 14px 0 10px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; }
+  .card li { margin: 4px 0; }
+  .card li strong { color: var(--text); font-weight: 600; }
+  .icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--raised); color: var(--accent);
+    box-shadow: 0 0 18px -2px rgba(227, 168, 87, 0.35);
+  }
+  .icon svg { width: 24px; height: 24px; }
+
+  /* Alarm feature */
+  .alarm { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 40px; }
+  .alarm h2 { font-size: clamp(28px, 3.6vw, 38px); margin-bottom: 12px; }
+  .alarm p { color: var(--muted); margin: 0 0 12px; }
+  .ramp { list-style: none; margin: 0; padding: 0; }
+  .ramp li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .ramp li:last-child { border-bottom: 0; }
+  .ramp .t { font: 600 20px var(--serif); color: var(--accent); }
+  .ramp .bells { display: flex; gap: 6px; margin-top: 6px; }
+  .ramp .bells i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .ramp span { font-size: 15.5px; }
+
+  /* Install */
+  .install { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: start; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 26px 62px; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: -4px;
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--raised); border: 1px solid var(--border);
+    font: 600 18px var(--serif); color: var(--accent);
+  }
+  .steps h3 { font: 700 17px var(--sans); margin: 0 0 4px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .qr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px; text-align: center; }
+  .qr-card h3 { font-size: 22px; margin-bottom: 6px; }
+  .qr-card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .qr { background: #F2E6D8; border-radius: 16px; padding: 14px; display: inline-block; line-height: 0; }
+  .qr svg { width: 200px; height: 200px; display: block; }
+  .qr-card .btn { margin-top: 20px; }
+  .note { margin-top: 26px; padding: 18px 20px; border-radius: 18px; background: rgba(227,168,87,.08); border: 1px solid rgba(227,168,87,.25); font-size: 15px; color: var(--text); }
+  .note strong { color: var(--accent); }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .faq .card h3 { font: 700 17px var(--sans); margin: 0 0 6px; }
+  .faq .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero, .alarm, .install, .why { grid-template-columns: 1fr; gap: 20px; }
+    .hero { padding-top: 16px; gap: 28px; }
+    .hero-art { order: -1; }
+    .hero-art video, .hero-art img { max-width: 300px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .faq { grid-template-columns: 1fr; }
+    .alarm { padding: 28px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .top nav { display: none; }
+    section { padding: 44px 0; }
+    .btn { width: 100%; justify-content: center; }
+  }
+  /* On a phone the QR code is pointless: you're already on the phone. */
+  @media (pointer: coarse) and (max-width: 860px) {
+    .qr-wrap { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icons from the app itself (src/components/Icons.tsx) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sessions" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 2.5h4"/></g></symbol>
+    <symbol id="i-alarm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4M3 6.5L5.5 4M21 6.5L18.5 4"/></g></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="logo.png" alt="">Stillora</a>
+    <nav>
+      <a href="#why">Why</a>
+      <a href="#features">Features</a>
+      <a href="#alarm">Wake-up alarm</a>
+      <a href="#install">Install</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Meditation app for Android · Free</p>
+        <h1>Still<em>ora</em></h1>
+        <p class="say" aria-label="Pronounced still-or-uh">(<b>still</b><span>·</span>or<span>·</span>uh)</p>
+        <p class="tagline">Begin in stillness.</p>
+        <p class="lead">A calm, personal meditation app for your morning practice. Build your own meditation sessions from guided meditations, your own spoken affirmations and gratitude, and silent meditation marked by a singing-bowl bell. Then let a gentle bell wake you and lead you straight into it.</p>
+        <div class="cta">
+          <a class="btn" href="stillora.apk" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download for Android</a>
+          <a class="btn ghost" href="#install">How to install</a>
+        </div>
+        <p class="meta">Version 1.0 (early access) · Android only · About 115 MB</p>
+      </div>
+      <div class="hero-art">
+        <video src="logo-intro.mp4" poster="logo.png" autoplay muted playsinline aria-label="The Stillora lotus logo"></video>
+      </div>
+    </div>
+
+    <!-- Why -->
+    <section id="why">
+      <div class="why">
+        <div>
+          <p class="eyebrow">Why Stillora</p>
+          <h2>The first minutes of the day are the best ones</h2>
+        </div>
+        <div>
+          <p>The best time for meditation, affirmations and gratitude is first thing in the morning, before the messages, the news and the to-do list get to you. The mind is quiet and still open.</p>
+          <p>I made Stillora so that you do your practice <strong>straight away</strong>. The alarm that wakes you is a meditation bell, and the only button on it starts your session. No scrolling, no deciding, no excuses: you wake up, and you're already meditating.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="section-head">
+        <p class="eyebrow">What it does</p>
+        <h2>Your meditation, your way</h2>
+        <p>No ready-made programmes to follow. You build the meditation sessions that suit you, from your own audio, your own voice and your own silence, and Stillora plays them beautifully, even with the screen off.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-sessions"/></svg></div>
+          <h3>Meditation sessions</h3>
+          <ul>
+            <li>String your practice together, for example <strong>affirmations</strong>, then a <strong>guided meditation</strong>, then <strong>ten minutes of silence</strong>.</li>
+            <li>Create as many as you like: <strong>Morning</strong>, <strong>Evening</strong>, <strong>Before sleep</strong>.</li>
+            <li><strong>Drag and drop</strong> to reorder.</li>
+            <li><strong>One tap on Play</strong> runs the whole session.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-timer"/></svg></div>
+          <h3>Silent meditation with bells</h3>
+          <ul>
+            <li>Just you and the silence, held by a <strong>singing-bowl bell</strong>.</li>
+            <li>Any length from <strong>1 minute to 4 hours</strong>.</li>
+            <li>A singing-bowl bell to begin and to end.</li>
+            <li><strong>Interval bells</strong> at any spacing: every minute, every 5, every 17.</li>
+            <li>Bells land on time, even over long sits.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-alarm"/></svg></div>
+          <h3>Wake-up alarm</h3>
+          <ul>
+            <li>The bells <strong>are</strong> the alarm, starting almost silent.</li>
+            <li>Repeat on weekdays, weekends or any days you choose.</li>
+            <li>Each alarm starts <strong>the session you picked</strong>.</li>
+            <li>One button: <strong>Start session</strong>.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-mic"/></svg></div>
+          <h3>Record your own voice</h3>
+          <ul>
+            <li>Speak your <strong>affirmations</strong>, a <strong>gratitude</strong> list, or <strong>guide your own meditation</strong>.</li>
+            <li>Your script stays <strong>large on screen</strong> while you read it aloud.</li>
+            <li>A live meter shows your voice is being picked up.</li>
+            <li>Silence at the start and end is <strong>trimmed for you</strong>.</li>
+            <li>Re-record any time: every session using it updates.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-library"/></svg></div>
+          <h3>Bring your own meditations</h3>
+          <ul>
+            <li>Use <strong>any guided meditation you already love</strong>: downloaded, bought, or from your favourite teacher.</li>
+            <li><strong>Import</strong> any audio from your phone: meditations, breathing exercises, music.</li>
+            <li>Free rein: if you can save it on your phone, you can meditate with it.</li>
+            <li>Tap to <strong>preview</strong>; rename or delete.</li>
+            <li>Stillora keeps its own copy, so nothing breaks if you move the original.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-play"/></svg></div>
+          <h3>A gentle player</h3>
+          <ul>
+            <li>A soft progress ring and time for each step and the whole session.</li>
+            <li>Pause, resume, skip or stop.</li>
+            <li><strong>Keeps playing with the screen locked</strong>, with lock-screen controls.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-moon"/></svg></div>
+          <h3>Quiet mode</h3>
+          <ul>
+            <li>No WhatsApp groups, messages or notifications pinging you <strong>mid-meditation</strong>. Just peace and quiet.</li>
+            <li>Turns on <strong>Do Not Disturb</strong> for the length of your session, and off again after.</li>
+            <li>Other apps' music and video pause automatically.</li>
+            <li>Repeat callers still get through, in case of an emergency.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
+          <h3>Private by design</h3>
+          <ul>
+            <li><strong>Everything stays on your phone</strong>: sessions, recordings, alarms.</li>
+            <li>No account, no sign-in, no ads, no tracking.</li>
+            <li>The microphone is used only when you record.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg aria-hidden="true"><use href="#i-bell"/></svg></div>
+          <h3>Made for mornings</h3>
+          <ul>
+            <li>Morning is the best time for meditation, affirmations and gratitude, so Stillora puts your practice <strong>first</strong>.</li>
+            <li>Warm, dark colours that are easy on sleepy eyes.</li>
+            <li><strong>Large buttons</strong> you can find half awake.</li>
+            <li>Nothing to set up once your routine is in place.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Alarm -->
+    <section id="alarm">
+      <div class="alarm">
+        <div>
+          <p class="eyebrow">The signature feature</p>
+          <h2>Wake to a bell that grows with you</h2>
+          <p>No blaring tone. Stillora's alarm is the same singing-bowl bell you meditate with. It begins so softly you might sleep through it, then slowly gathers until you rise.</p>
+          <p>There's no snooze and no dismiss. The only way to stop it is the one thing you meant to do anyway: <strong style="color:var(--text)">Start session</strong>.</p>
+          <p>It works like a real alarm clock: on time, over the lock screen, even in silent mode.</p>
+        </div>
+        <ul class="ramp" aria-label="How the alarm grows">
+          <li><span class="t">0 s</span><div><span>One very quiet bell every 10 seconds</span><div class="bells" aria-hidden="true"><i style="opacity:.25"></i></div></div></li>
+          <li><span class="t">20 s</span><div><span>Each bell a little louder</span><div class="bells" aria-hidden="true"><i style="opacity:.35"></i><i style="opacity:.5"></i></div></div></li>
+          <li><span class="t">30 s</span><div><span>The bells come closer together</span><div class="bells" aria-hidden="true"><i style="opacity:.55"></i><i style="opacity:.7"></i><i style="opacity:.8"></i></div></div></li>
+          <li><span class="t">60 s</span><div><span>Bell after bell, until you begin</span><div class="bells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install">
+      <div class="section-head">
+        <p class="eyebrow">Get the app</p>
+        <h2>Install in four steps</h2>
+        <p>Stillora isn't in the Play Store yet, so you install it straight from this page. It takes about two minutes.</p>
+      </div>
+      <div class="install">
+        <div>
+          <ol class="steps">
+            <li><h3>Download</h3><p>On your Android phone, tap <strong>Download for Android</strong>. On a computer, scan the code with your phone's camera first.</p></li>
+            <li><h3>Open the file</h3><p>When <strong>stillora.apk</strong> has downloaded, tap it in the notification or open it from your <strong>Downloads</strong> folder.</p></li>
+            <li><h3>Allow the install</h3><p>Android will ask whether your browser may install apps. Tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong>, then go back.</p></li>
+            <li><h3>Install and open</h3><p>Tap <strong>Install</strong>. If Play Protect warns that the app is unknown, tap <strong>More details → Install anyway</strong>. Then open Stillora and allow notifications so your alarms can ring.</p></li>
+          </ol>
+          <div class="note"><strong>Updating later?</strong> Download from this page again and tap <strong>Update</strong>. Your sessions, recordings and alarms are kept.</div>
+        </div>
+        <aside class="qr-card">
+          <div class="qr-wrap">
+            <h3>On a computer?</h3>
+            <p>Point your Android phone's camera here.</p>
+            <div class="qr" id="qr" role="img" aria-label="QR code that opens this page on your phone"></div>
+          </div>
+          <a class="btn" href="stillora.apk" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download for Android</a>
+          <p class="meta" style="margin:14px 0 0">Android only · iPhone not available yet</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Good to know</h2>
+      </div>
+      <div class="faq">
+        <div class="card"><h3>Is it free?</h3><p>Yes. No price, no subscription, no ads.</p></div>
+        <div class="card"><h3>Why does Android warn me?</h3><p>Android warns about any app that isn't from the Play Store. Stillora is heading to the Play Store soon; until then, this page is the official download.</p></div>
+        <div class="card"><h3>Does it work on iPhone?</h3><p>Not yet. Stillora is Android only for now.</p></div>
+        <div class="card"><h3>Where is my data kept?</h3><p>Only on your phone. Stillora has no account and sends nothing anywhere. If you uninstall it, your sessions and recordings are removed with it.</p></div>
+        <div class="card"><h3>Why does it ask for so many permissions?</h3><p>Notifications and "alarms and reminders" let your alarm ring on time and show over the lock screen. The microphone is only for recording. Do Not Disturb access is only for Quiet mode.</p></div>
+        <div class="card"><h3>This is early access</h3><p>You're one of the first people to try Stillora. If something feels off, or you love something, please let me know.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Stillora · Begin in stillness.</span>
+    <a href="https://neurocortex.net/projects">More projects at neurocortex.net</a>
+  </footer>
+</div>
+
+<script src="qr.js"></script>
+<script>
+  // QR code for this page's own address, so it's right wherever the page is hosted.
+  (function () {
+    var box = document.getElementById('qr');
+    if (!box || !window.toQR) return;
+    var url = location.href.split('#')[0];
+    var m = window.toQR(url);
+    var n = Math.round(Math.sqrt(m.length));
+    var d = '';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (m[y * n + x]) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+    box.innerHTML = '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#1A1310"/></svg>';
+  })();
+</script>
+</body>
+</html>
