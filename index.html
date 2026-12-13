@@ -155,6 +155,7 @@
 
   footer { padding: 40px 0 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   footer a { color: var(--muted); }
+  footer .copyright { flex-basis: 100%; margin: 0; font-size: 13px; opacity: .8; }
 
   @media (max-width: 860px) {
     .hero, .alarm, .install, .why { grid-template-columns: 1fr; gap: 20px; }
@@ -416,9 +417,15 @@
   <footer>
     <span>Stillora · Begin in stillness.</span>
     <a href="https://neurocortex.net/projects">More projects at neurocortex.net</a>
+    <p class="copyright"><span id="year">2026</span> Neurocortex Ltd © | All Rights Reserved.</p>
   </footer>
 </div>
 
+<script>
+  // Keeps the copyright year current.
+  const currentYear = new Date().getFullYear();
+  document.getElementById('year').textContent = currentYear;
+</script>
 <script src="qr.js"></script>
 <script>
   // QR code for this page's own address, so it's right wherever the page is hosted.
